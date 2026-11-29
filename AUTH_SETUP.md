@@ -4,9 +4,9 @@
 
 1. Open the Supabase project used by `assets/js/kn-auth.js`.
 2. In **Authentication → URL Configuration**, set **Site URL** to:
-   `https://krishinexus.vercel.app/`
+   `https://krishinexus-vbsp.vercel.app/`
 3. Add these exact entries to **Redirect URLs**:
-   - `https://krishinexus.vercel.app/**`
+   - `https://krishinexus-vbsp.vercel.app/**`
    - `http://localhost:5000/**`
    - If you use a different local port, add that exact local origin too.
 4. In **Authentication → Providers → Email**, enable email/password sign-in and email confirmation if you want verified-email-only access.
@@ -15,14 +15,14 @@
 
 ## Application redirect behavior
 
-The application sends signup, resend-verification, and password-reset links to the production URL `https://krishinexus.vercel.app/`. This avoids email links pointing to `localhost`, which is only reachable on the computer running the local server.
+The application sends signup, resend-verification, and password-reset links to the production URL `https://krishinexus-vbsp.vercel.app/`. This avoids email links pointing to `localhost`, which is only reachable on the computer running the local server.
 
 If you change your production domain, update `PRODUCTION_APP_URL` in `assets/js/kn-auth.js` and add the new URL to Supabase's allowed Redirect URLs.
 
 ## Test the full flow
 
 1. Deploy the merged changes to Vercel and wait for the deployment to finish.
-2. Open `https://krishinexus.vercel.app/` (not localhost) and create an account using an email address you control.
+2. Open `https://krishinexus-vbsp.vercel.app/` (not localhost) and create an account using an email address you control.
 3. Open the newest confirmation email and click its link. It should return to the deployed Krishi Nexus site.
 4. Log in with the same email and password.
 5. For an existing unverified account, use **Resend verification email** on the login tab. Check Inbox, Spam/Junk, and Promotions. Wait before retrying because Supabase may rate-limit repeated requests.

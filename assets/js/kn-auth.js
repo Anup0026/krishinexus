@@ -17,7 +17,7 @@ const SUPABASE_PUBLIC_KEY =
 // A localhost redirect only works on the computer running the
 // local server, so verification links opened from another device
 // or after the server stops would fail.
-const PRODUCTION_APP_URL = "https://krishinexus.vercel.app/";
+const PRODUCTION_APP_URL = "https://krishinexus-vbsp.vercel.app/";
 const AUTH_REDIRECT_URL = PRODUCTION_APP_URL;
 
 const configured =
