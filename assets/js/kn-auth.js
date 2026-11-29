@@ -631,7 +631,12 @@ function render() {
     // ==================================================
     // 11. SIGNUP
     // ==================================================
-
+    //
+    // Supabase handles the signup request from this browser client.
+    // The Resend SMTP password/API key is configured only in the
+    // Supabase dashboard; never add it to this frontend file.
+    // emailRedirectTo must match a URL allowed in Supabase Auth.
+    //
     overlay.querySelector(
         "#kn-signup-form"
     ).onsubmit = async e => {
