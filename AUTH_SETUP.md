@@ -33,3 +33,22 @@ If you change your production domain, update `PRODUCTION_APP_URL` in `assets/js/
 Only the Supabase public publishable/anon key belongs in browser code. Never expose the `service_role` key.
 
 Existing profiles, bookings and ratings remain in localStorage. This auth layer does not migrate those records or provide database-level authorization. Move user-owned records to a database with Row Level Security before production use.
+
+## Configure Resend as Supabase Auth SMTP
+
+This is a dashboard configuration step; it cannot be completed by a GitHub pull request or by changing browser JavaScript.
+
+1. In Resend, verify a sending domain and create a new API key with sending permission. If an API key was ever committed or shared publicly, revoke it and create a replacement.
+2. In the Supabase project, open **Authentication → Emails → SMTP Settings** (the dashboard may label this **Project Settings → Authentication → SMTP Settings**).
+3. Enable **Custom SMTP** and enter:
+   - SMTP host: `smtp.resend.com`
+   - SMTP port: `465`
+   - SMTP username: `resend`
+   - SMTP password: the new Resend API key
+   - Sender email: an address on the domain verified in Resend
+   - Sender name: `Krishi Nexus`
+4. Save the settings. Keep the API key only in the Supabase SMTP password field. Never put it in `assets/js/kn-auth.js`, any other frontend file, GitHub, or a public environment variable.
+5. Test signup with an email address you control. If delivery fails, check **Supabase → Authentication → Logs** and the Resend email logs.
+
+Resend's test sender (`onboarding@resend.dev`) is limited to testing and is not a replacement for verifying your own sending domain for public registration.
+
